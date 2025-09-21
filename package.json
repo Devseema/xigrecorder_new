@@ -1,0 +1,53 @@
+{
+  "name": "xigrecorder",
+  "version": "1.0.0",
+  "description": "Screen recorder desktop app",
+  "author": "Dev Seema",
+  "main": "main/index.js",
+  "scripts": {
+    "dev:renderer": "cd renderer && npm run dev",
+    "dev:electron": "cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "dev": "concurrently \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "start": "electron .",
+    "build:renderer": "cd renderer && npm run build",
+    "pack:copy": "node ./scripts/copy-renderer-to-app.js",
+    "build": "npm run build:renderer && npm run pack:copy",
+    "dist": "npm run build && electron-builder --win --x64",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "appId": "com.xigrecorder.app",
+    "productName": "XigRecorder",
+    "files": [
+      "main/**/*",
+      "preload.js",
+      "renderer-build/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "electron": "^38.1.2",
+    "electron-builder": "^26.0.12",
+    "fs-extra": "^11.3.2"
+  },
+  "dependencies": {
+    "axios": "^1.12.2",
+    "dotenv": "^17.2.2"
+  }
+}
